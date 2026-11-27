@@ -1,0 +1,12 @@
+dotenv
+pypdf
+torch
+transformers
+openai
+langchain
+langchain-huggingface
+langchain-text-splitters
+langchain-chroma
+python-docx
+pandas
+beautifulsoup4
