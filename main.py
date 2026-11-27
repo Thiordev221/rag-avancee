@@ -2,8 +2,7 @@ from openai import OpenAI
 import os
 import dotenv
 import hashlib
-from pypdf import PdfReader
-from langchain_core.documents import Document
+from loaders import pdf_loader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_chroma import Chroma
@@ -62,25 +61,10 @@ def llm(query, context):
 def generate_ids(docs):
     return [hashlib.md5(doc.page_content.encode()).hexdigest() for doc in docs]
 
-#Une fonction permettant d'extraire les pages du fichier puis de la stocker en object Document dans une listew
-#Chaque object Document contient  une page et des informations supplémentaires (metafata)
-def read_document(file_name):
-    pdf_reader = PdfReader(file_name)
 
-    docs = []
-
-    for index, page in enumerate(pdf_reader.pages):
-        doc = Document(
-            page_content=page.extract_text(),
-            metadata={"source": file_name, "page": index}
-        )
-
-        docs.append(doc)
-
-    return docs
 
 def main():
-    docs = read_document("symptoms.pdf")
+    docs = pdf_loader.read_document("symptoms.pdf")
 
     #On utilise ici une classe qui permet ded séparer le texte selon la hierarchie du document
     #Elle appartient à la bibliothèque langchain_text_splitters
