@@ -35,4 +35,5 @@ def load_pdf(file_name):
     except Exception:
         logger.exception("Something went wrong while reading PDF: %s", file_name)
         raise
+
     return docs
