@@ -104,9 +104,9 @@
 #
 #
 
-from loaders import txt_loader
+from loaders import html_loader
 if __name__ == "__main__":
 
-    doc = txt_loader.load_txt("test.txt")
+    doc = html_loader.load_html("test.html")
     print(doc)
 
