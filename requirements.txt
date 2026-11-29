@@ -10,3 +10,4 @@ langchain-chroma
 python-docx
 pandas
 beautifulsoup4
+rank-bm25
