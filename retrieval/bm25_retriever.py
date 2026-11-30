@@ -21,7 +21,6 @@ def bm25_search(
         top_k: int = 5
 ):
     tokenized_query = tokenize(query)
-    # n_documents = bm25_index.get_top_n(tokenized_query, documents, n=top_k)
     scores = bm25_index.get_scores(tokenized_query)
     results = list(zip(documents, scores))
     results.sort(key=lambda x: x[1], reverse=True)

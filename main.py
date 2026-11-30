@@ -2,6 +2,8 @@ from openai import OpenAI
 import os
 import dotenv
 import hashlib
+
+from ingestion import loader_factory
 from loaders import pdf_loader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_huggingface import HuggingFaceEmbeddings
@@ -64,7 +66,7 @@ def generate_ids(docs):
 
 
 def main():
-    docs = pdf_loader.read_document("symptoms.pdf")
+    docs = loader_factory.load_document("symptoms.pdf")
 
     #On utilise ici une classe qui permet ded séparer le texte selon la hierarchie du document
     #Elle appartient à la bibliothèque langchain_text_splitters
@@ -96,7 +98,7 @@ def main():
 
         context = '\n\n_____\n\n'.join(parts)
 
-        print(llm(user_input, context))
+        # print(llm(user_input, context))
 
 
 
@@ -104,9 +106,6 @@ def main():
 
 #
 
-from ingestion import loader_factory
 if __name__ == "__main__":
-
-    doc = loader_factory.load_document("maladies.csv")
-    print(doc)
+    main()
 

@@ -19,7 +19,7 @@ def load_pdf(file_name):
             if content.strip():
                 doc = Document(
                     page_content=content,
-                    metadata={"source": file_name, "page": index}
+                    metadata={"source": file_name, "page": index, "format" : "pdf"}
                 )
 
                 docs.append(doc)
